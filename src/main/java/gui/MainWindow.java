@@ -37,6 +37,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.event.ListDataEvent;
 import javax.swing.event.ListDataListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import render.PaperSize;
 import render.chrome.BrowserDownloadProgress;
 
 /**
@@ -53,6 +54,7 @@ public class MainWindow {
     private JButton btnStartConversion;
     private JComboBox<String> rendererComboBox;
     private JComboBox<String> orientationComboBox;
+    private JComboBox<String> pageSizeComboBox;
     private JTextField executableField;
     private JComboBox<String> browserDownloadComboBox;
     private JTextField browserCacheField;
@@ -247,6 +249,24 @@ public class MainWindow {
         orientationComboBox.setBounds(300, 44, 120, 26);
         orientationComboBox.setToolTipText("Page orientation. Landscape is best supported by the Chrome renderer.");
         panel.add(orientationComboBox);
+
+        JLabel lblPageSize = new JLabel("Paper size:");
+        lblPageSize.setBounds(435, 47, 80, 20);
+        panel.add(lblPageSize);
+
+        List<String> pageSizes = new ArrayList<>();
+        for (PaperSize paperSize : PaperSize.all()) {
+            pageSizes.add(paperSize.getName());
+        }
+        Collections.sort(pageSizes);
+        pageSizeComboBox = new JComboBox<String>(pageSizes.toArray(new String[0]));
+        pageSizeComboBox.setName("pageSizeComboBox");
+        pageSizeComboBox.setSelectedItem("A4");
+        pageSizeComboBox.setBackground(Color.WHITE);
+        pageSizeComboBox.setBounds(520, 44, 134, 26);
+        pageSizeComboBox.setToolTipText("Paper size for the PDF output. Supported by both renderers.");
+        lblPageSize.setLabelFor(pageSizeComboBox);
+        panel.add(pageSizeComboBox);
 
         JLabel lblExecutable = new JLabel("Executable:");
         lblExecutable.setBounds(10, 75, 75, 20);
@@ -472,6 +492,7 @@ public class MainWindow {
                 final String proxy = proxyTmp;
                 final String renderer = selectedRenderer();
                 final String orientation = selectedOrientation();
+                final String pageSize = String.valueOf(pageSizeComboBox.getSelectedItem());
                 final String executable = executableField.getText();
                 final String browserDownload = selectedBrowserDownload();
                 final String browserCacheDir = browserCacheField.getText();
@@ -480,7 +501,7 @@ public class MainWindow {
                     @Override
                     public void run() {
                         startConversion(
-                                Collections.list(listModel.elements()), renderer, orientation, executable, browserDownload, browserCacheDir, customStylesheetPath, chckbxAddEmailHeaders.isSelected(), proxy, chckbxAddAttachmentNames.isSelected(), chckbxExtractAttachments.isSelected());
+                                Collections.list(listModel.elements()), renderer, orientation, pageSize, executable, browserDownload, browserCacheDir, customStylesheetPath, chckbxAddEmailHeaders.isSelected(), proxy, chckbxAddAttachmentNames.isSelected(), chckbxExtractAttachments.isSelected());
                     }
                 }).start();
             }
@@ -620,7 +641,7 @@ public class MainWindow {
     }
 
     static List<String> buildConversionArguments(
-                                                 String renderer, String orientation, String executable, String browserDownload, String browserCacheDir, String customStylesheetPath, boolean showHeaders, String proxy, boolean addAttachmentNames, boolean extractAttachments) {
+                                                 String renderer, String orientation, String pageSize, String executable, String browserDownload, String browserCacheDir, String customStylesheetPath, boolean showHeaders, String proxy, boolean addAttachmentNames, boolean extractAttachments) {
         List<String> args = new ArrayList<String>();
 
         if (!showHeaders) {
@@ -645,6 +666,8 @@ public class MainWindow {
         args.add(rendererName);
         args.add("--orientation");
         args.add("landscape".equalsIgnoreCase(orientation) ? "landscape" : "portrait");
+        args.add("--page-size");
+        args.add(pageSize);
 
         if ("chrome".equals(rendererName) && !isBlank(customStylesheetPath)) {
             args.add("--custom-stylesheet-path");
@@ -672,7 +695,7 @@ public class MainWindow {
      * Start converting the email files.
      */
     private void startConversion(
-                                 List<String> l, String renderer, String orientation, String executable, String browserDownload, String browserCacheDir, String customStylesheetPath, boolean showHeaders, String proxy, boolean addAttachmentNames, boolean extractAttachments) {
+                                 List<String> l, String renderer, String orientation, String pageSize, String executable, String browserDownload, String browserCacheDir, String customStylesheetPath, boolean showHeaders, String proxy, boolean addAttachmentNames, boolean extractAttachments) {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
@@ -714,7 +737,7 @@ public class MainWindow {
 
         try {
             ArrayList<String> argsOptions = new ArrayList<String>(
-                    buildConversionArguments(renderer, orientation, executable, browserDownload, browserCacheDir, customStylesheetPath, showHeaders, proxy, addAttachmentNames, extractAttachments));
+                    buildConversionArguments(renderer, orientation, pageSize, executable, browserDownload, browserCacheDir, customStylesheetPath, showHeaders, proxy, addAttachmentNames, extractAttachments));
 
             int listSize = l.size();
             for (int i = 0; i < listSize; i++) {
