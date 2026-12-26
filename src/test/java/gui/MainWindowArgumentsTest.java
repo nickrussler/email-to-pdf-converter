@@ -107,7 +107,7 @@ public class MainWindowArgumentsTest {
     @Test
     public void pathsWithSpacesAndNonAsciiCharactersRoundTrip() {
         String executable = "/tmp/Chromium Browser/ブラウザ";
-        CommandLineParameters parsedExecutable = parse(MainWindow.buildConversionArguments("chrome", "portrait", executable, "auto", "", "", true, null, false, false));
+        CommandLineParameters parsedExecutable = parse(MainWindow.buildConversionArguments("chrome", "portrait", "A4", executable, "auto", "", "", true, null, false, false));
         assertEquals(executable, parsedExecutable.getRendererExecutable());
 
         String cache = "/tmp/browser cache/キャッシュ";
