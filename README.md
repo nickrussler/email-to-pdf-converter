@@ -107,6 +107,8 @@ With the Chrome renderer (the default), browser selection works as follows:
 
 Downloaded shells are cached per version and platform. Use `--browser-cache-dir` to change the cache location. `auto`, `never`, and `once` can reuse a cached shell without a metadata request.
 
+The Swing GUI exposes paper size and orientation for both renderers. The default paper size is A4.
+
 Use `--orientation landscape` for landscape output. Chrome honors orientation declarations in the email's print CSS; if the final PDF is portrait, conversion fails with a clear error instead of writing a mismatched document. The legacy wkhtmltopdf renderer may still overlap complex table text in landscape.
 
 ### Custom print stylesheet

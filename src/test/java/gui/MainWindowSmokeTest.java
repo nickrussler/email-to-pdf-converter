@@ -36,6 +36,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import org.junit.Assume;
 import org.junit.Test;
+import render.PaperSize;
 
 public class MainWindowSmokeTest {
     @Test
@@ -60,6 +61,7 @@ public class MainWindowSmokeTest {
             assertEquals("Chrome", renderer.getSelectedItem());
             assertTrue(hasLabel(frame[0].getContentPane(), "Renderer:"));
             assertTrue(hasLabel(frame[0].getContentPane(), "Orientation:"));
+            assertTrue(hasLabel(frame[0].getContentPane(), "Paper size:"));
             assertTrue(hasLabel(frame[0].getContentPane(), "Executable:"));
             assertTrue(hasLabel(frame[0].getContentPane(), "Download mode:"));
             assertTrue(hasLabel(frame[0].getContentPane(), "Cache directory:"));
@@ -68,6 +70,13 @@ public class MainWindowSmokeTest {
             JComboBox<?> orientation = comboWithItem(frame[0].getContentPane(), "Landscape");
             assertNotNull(orientation);
             assertEquals("Portrait", orientation.getSelectedItem());
+
+            final JComboBox<?> pageSize = (JComboBox<?>) componentByName(frame[0].getContentPane(), "pageSizeComboBox");
+            assertNotNull(pageSize);
+            assertEquals("A4", pageSize.getSelectedItem());
+            assertEquals(PaperSize.all().size(), pageSize.getItemCount());
+            SwingUtilities.invokeAndWait(() -> pageSize.setSelectedItem("LETTER"));
+            assertEquals("LETTER", pageSize.getSelectedItem());
 
             final JComboBox<?> browserDownload = comboWithItem(frame[0].getContentPane(), "Force");
             assertNotNull(browserDownload);
@@ -123,6 +132,8 @@ public class MainWindowSmokeTest {
             assertFalse(browserDownload.isEnabled());
             assertFalse(cache.isEnabled());
             assertFalse(customStylesheet.isEnabled());
+            assertTrue(pageSize.isEnabled());
+            assertEquals("LETTER", pageSize.getSelectedItem());
             assertEquals("/tmp/custom print.css", customStylesheet.getText());
 
             SwingUtilities.invokeAndWait(new Runnable() {
