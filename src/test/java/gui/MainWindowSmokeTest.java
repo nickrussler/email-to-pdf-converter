@@ -88,6 +88,19 @@ public class MainWindowSmokeTest {
             assertNotNull(executable);
             assertNotNull(cache);
             assertNotNull(customStylesheet);
+
+            assertEquals(renderer.getSize(), orientation.getSize());
+            assertEquals(renderer.getSize(), pageSize.getSize());
+            assertEquals(renderer.getY(), orientation.getY());
+            assertEquals(renderer.getY(), pageSize.getY());
+            assertEquals(orientation.getX() - renderer.getX(), pageSize.getX() - orientation.getX());
+            assertEquals(renderer.getX(), executable.getX());
+            assertEquals(renderer.getHeight(), executable.getHeight());
+            assertEquals(browserDownload.getX(), customStylesheet.getX());
+            assertEquals(cache.getX() + cache.getWidth(), customStylesheet.getX() + customStylesheet.getWidth());
+            Rectangle cacheInOptions = SwingUtilities.convertRectangle(cache.getParent(), cache.getBounds(), executable.getParent());
+            assertEquals(executable.getX() + executable.getWidth(), cacheInOptions.x + cacheInOptions.width);
+
             assertTrue(browserDownload.isEnabled());
             assertTrue(cache.isEnabled());
             assertTrue(customStylesheet.isEnabled());

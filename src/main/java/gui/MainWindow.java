@@ -112,7 +112,7 @@ public class MainWindow {
         JPanel contentPanel = new JPanel();
         contentPanel.setBackground(Color.WHITE);
         contentPanel.setLayout(null);
-        contentPanel.setPreferredSize(new Dimension(700, 870));
+        contentPanel.setPreferredSize(new Dimension(684, 870));
 
         JScrollPane contentScrollPane = new JScrollPane(contentPanel);
         contentScrollPane.setBorder(null);
@@ -120,7 +120,7 @@ public class MainWindow {
         frmEmailToPdf.setContentPane(contentScrollPane);
 
         JScrollPane scrollPane = new JScrollPane();
-        scrollPane.setBounds(10, 11, 507, 210);
+        scrollPane.setBounds(10, 11, 504, 210);
         contentPanel.add(scrollPane);
         scrollPane.setBorder(new TitledBorder(null, "Email Files", TitledBorder.LEADING, TitledBorder.TOP, null, null));
         scrollPane.setBackground(Color.WHITE);
@@ -180,7 +180,7 @@ public class MainWindow {
             }
         });
         btnAddFolder.setIcon(new ImageIcon(MainWindow.class.getResource("/icons/folder_add.png")));
-        btnAddFolder.setBounds(527, 72, 140, 34);
+        btnAddFolder.setBounds(524, 78, 150, 34);
         contentPanel.add(btnAddFolder);
 
         final JFileChooser fileChooser = new JFileChooser();
@@ -199,7 +199,7 @@ public class MainWindow {
                 }
             }
         });
-        btnAddFile.setBounds(527, 36, 140, 34);
+        btnAddFile.setBounds(524, 36, 150, 34);
         contentPanel.add(btnAddFile);
 
         JButton btnClearList = new JButton("Clear List");
@@ -210,48 +210,48 @@ public class MainWindow {
                 listModel.clear();
             }
         });
-        btnClearList.setBounds(527, 154, 140, 34);
+        btnClearList.setBounds(524, 162, 150, 34);
         contentPanel.add(btnClearList);
 
         JPanel panel = new JPanel();
         panel.setBorder(new TitledBorder(null, "Options", TitledBorder.LEADING, TitledBorder.TOP, null, null));
         panel.setBackground(Color.WHITE);
-        panel.setBounds(10, 232, 664, 296);
+        panel.setBounds(10, 231, 664, 296);
         contentPanel.add(panel);
         panel.setLayout(null);
 
         final JCheckBox chckbxAddEmailHeaders = new JCheckBox("Add Email headers to the PDF document");
         chckbxAddEmailHeaders.setSelected(true);
         chckbxAddEmailHeaders.setBackground(Color.WHITE);
-        chckbxAddEmailHeaders.setBounds(10, 17, 632, 23);
+        chckbxAddEmailHeaders.setBounds(20, 17, 624, 23);
         panel.add(chckbxAddEmailHeaders);
 
         JLabel lblRenderer = new JLabel("Renderer:");
-        lblRenderer.setBounds(10, 47, 70, 20);
+        lblRenderer.setBounds(20, 47, 80, 20);
         panel.add(lblRenderer);
 
         rendererComboBox = new JComboBox<String>(new String[]{"Chrome", "wkhtmltopdf"});
         rendererComboBox.setName("rendererComboBox");
         rendererComboBox.setSelectedItem("Chrome");
         rendererComboBox.setBackground(Color.WHITE);
-        rendererComboBox.setBounds(80, 44, 120, 26);
+        rendererComboBox.setBounds(104, 44, 116, 26);
         rendererComboBox.setToolTipText("Choose the HTML-to-PDF renderer. Chrome is the default.");
         panel.add(rendererComboBox);
 
         JLabel lblOrientation = new JLabel("Orientation:");
-        lblOrientation.setBounds(220, 47, 80, 20);
+        lblOrientation.setBounds(232, 47, 80, 20);
         panel.add(lblOrientation);
 
         orientationComboBox = new JComboBox<String>(new String[]{"Portrait", "Landscape"});
         orientationComboBox.setName("orientationComboBox");
         orientationComboBox.setSelectedItem("Portrait");
         orientationComboBox.setBackground(Color.WHITE);
-        orientationComboBox.setBounds(300, 44, 120, 26);
+        orientationComboBox.setBounds(316, 44, 116, 26);
         orientationComboBox.setToolTipText("Page orientation. Landscape is best supported by the Chrome renderer.");
         panel.add(orientationComboBox);
 
         JLabel lblPageSize = new JLabel("Paper size:");
-        lblPageSize.setBounds(435, 47, 80, 20);
+        lblPageSize.setBounds(444, 47, 80, 20);
         panel.add(lblPageSize);
 
         List<String> pageSizes = new ArrayList<>();
@@ -263,23 +263,23 @@ public class MainWindow {
         pageSizeComboBox.setName("pageSizeComboBox");
         pageSizeComboBox.setSelectedItem("A4");
         pageSizeComboBox.setBackground(Color.WHITE);
-        pageSizeComboBox.setBounds(520, 44, 134, 26);
+        pageSizeComboBox.setBounds(528, 44, 116, 26);
         pageSizeComboBox.setToolTipText("Paper size for the PDF output. Supported by both renderers.");
         lblPageSize.setLabelFor(pageSizeComboBox);
         panel.add(pageSizeComboBox);
 
         JLabel lblExecutable = new JLabel("Executable:");
-        lblExecutable.setBounds(10, 75, 75, 20);
+        lblExecutable.setBounds(20, 80, 80, 20);
         panel.add(lblExecutable);
 
         executableField = new JTextField();
         executableField.setName("executableField");
-        executableField.setBounds(90, 72, 475, 26);
+        executableField.setBounds(104, 77, 452, 26);
         executableField.setToolTipText("Optional renderer executable path. Leave blank for automatic selection.");
         panel.add(executableField);
 
         JButton btnBrowseExecutable = new JButton("Browse");
-        btnBrowseExecutable.setBounds(572, 70, 82, 30);
+        btnBrowseExecutable.setBounds(564, 77, 80, 26);
         btnBrowseExecutable.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -296,39 +296,39 @@ public class MainWindow {
         executableHint = new JLabel("Automatic when blank");
         executableHint.setFont(new Font("Tahoma", Font.PLAIN, 11));
         executableHint.setForeground(Color.GRAY);
-        executableHint.setBounds(90, 99, 475, 18);
+        executableHint.setBounds(104, 103, 452, 16);
         panel.add(executableHint);
 
         JPanel browserPanel = new JPanel();
         browserPanel.setBorder(new TitledBorder(null, "Chrome Options", TitledBorder.LEADING, TitledBorder.TOP, null, null));
         browserPanel.setBackground(Color.WHITE);
-        browserPanel.setBounds(10, 120, 644, 108);
+        browserPanel.setBounds(10, 123, 644, 108);
         browserPanel.setLayout(null);
         panel.add(browserPanel);
 
         JLabel lblBrowserDownload = new JLabel("Download mode:");
-        lblBrowserDownload.setBounds(10, 18, 100, 20);
+        lblBrowserDownload.setBounds(10, 18, 120, 20);
         browserPanel.add(lblBrowserDownload);
 
         browserDownloadComboBox = new JComboBox<String>(new String[]{"Auto", "Never", "Once", "Latest", "Force"});
         browserDownloadComboBox.setName("browserDownloadComboBox");
         browserDownloadComboBox.setSelectedItem("Auto");
         browserDownloadComboBox.setBackground(Color.WHITE);
-        browserDownloadComboBox.setBounds(112, 15, 120, 26);
+        browserDownloadComboBox.setBounds(138, 15, 116, 26);
         browserPanel.add(browserDownloadComboBox);
 
         JLabel lblBrowserCache = new JLabel("Cache directory:");
-        lblBrowserCache.setBounds(240, 18, 100, 20);
+        lblBrowserCache.setBounds(266, 18, 104, 20);
         browserPanel.add(lblBrowserCache);
 
         browserCacheField = new JTextField();
         browserCacheField.setName("browserCacheField");
-        browserCacheField.setBounds(344, 15, 205, 26);
+        browserCacheField.setBounds(374, 15, 172, 26);
         browserCacheField.setToolTipText("Browser cache directory. Leave blank for the backend default.");
         browserPanel.add(browserCacheField);
 
         browserCacheBrowseButton = new JButton("Browse");
-        browserCacheBrowseButton.setBounds(556, 13, 80, 30);
+        browserCacheBrowseButton.setBounds(554, 15, 80, 26);
         browserCacheBrowseButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -348,12 +348,12 @@ public class MainWindow {
 
         customStylesheetField = new JTextField();
         customStylesheetField.setName("customStylesheetField");
-        customStylesheetField.setBounds(136, 48, 412, 26);
+        customStylesheetField.setBounds(138, 48, 408, 26);
         customStylesheetField.setToolTipText("Optional Chrome CSS file. Relative URLs are not resolved against the stylesheet directory.");
         browserPanel.add(customStylesheetField);
 
         customStylesheetBrowseButton = new JButton("Browse");
-        customStylesheetBrowseButton.setBounds(556, 46, 80, 30);
+        customStylesheetBrowseButton.setBounds(554, 48, 80, 26);
         customStylesheetBrowseButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -387,19 +387,19 @@ public class MainWindow {
             }
         });
         chckbxUseProxy.setBackground(Color.WHITE);
-        chckbxUseProxy.setBounds(10, 239, 86, 23);
+        chckbxUseProxy.setBounds(20, 239, 86, 23);
         panel.add(chckbxUseProxy);
 
         rdbtnAutomaticProxySelection = new JRadioButton("Automatic Proxy Selection");
         rdbtnAutomaticProxySelection.setSelected(true);
         rdbtnAutomaticProxySelection.setEnabled(false);
         rdbtnAutomaticProxySelection.setBackground(Color.WHITE);
-        rdbtnAutomaticProxySelection.setBounds(98, 239, 180, 23);
+        rdbtnAutomaticProxySelection.setBounds(114, 239, 184, 23);
         panel.add(rdbtnAutomaticProxySelection);
 
         textField = new JTextField();
         textField.setEnabled(false);
-        textField.setBounds(352, 240, 290, 22);
+        textField.setBounds(388, 237, 256, 26);
         panel.add(textField);
         textField.setColumns(10);
 
@@ -412,7 +412,7 @@ public class MainWindow {
         });
         rdbtnManual.setEnabled(false);
         rdbtnManual.setBackground(Color.WHITE);
-        rdbtnManual.setBounds(280, 239, 66, 23);
+        rdbtnManual.setBounds(306, 239, 74, 23);
         panel.add(rdbtnManual);
 
         ButtonGroup bg = new ButtonGroup();
@@ -421,12 +421,12 @@ public class MainWindow {
 
         final JCheckBox chckbxExtractAttachments = new JCheckBox("Extract Attachments");
         chckbxExtractAttachments.setBackground(Color.WHITE);
-        chckbxExtractAttachments.setBounds(10, 266, 150, 23);
+        chckbxExtractAttachments.setBounds(20, 266, 164, 23);
         panel.add(chckbxExtractAttachments);
 
         final JCheckBox chckbxAddAttachmentNames = new JCheckBox("Add Attachment Names");
         chckbxAddAttachmentNames.setBackground(Color.WHITE);
-        chckbxAddAttachmentNames.setBounds(160, 266, 180, 23);
+        chckbxAddAttachmentNames.setBounds(192, 266, 180, 23);
         panel.add(chckbxAddAttachmentNames);
 
         rendererComboBox.addActionListener(new ActionListener() {
@@ -467,7 +467,7 @@ public class MainWindow {
         JPanel panelProgress = new JPanel();
         panelProgress.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
         panelProgress.setBackground(Color.WHITE);
-        panelProgress.setBounds(10, 536, 664, 127);
+        panelProgress.setBounds(10, 537, 664, 127);
         contentPanel.add(panelProgress);
         panelProgress.setLayout(null);
 
@@ -507,7 +507,7 @@ public class MainWindow {
             }
         });
         btnStartConversion.setFont(new Font("Tahoma", Font.BOLD, 14));
-        btnStartConversion.setBounds(117, 75, 425, 41);
+        btnStartConversion.setBounds(120, 75, 424, 41);
         panelProgress.add(btnStartConversion);
 
         progressBar = new JProgressBar();
@@ -515,7 +515,7 @@ public class MainWindow {
         panelProgress.add(progressBar);
 
         lblConvertingEmail = new JLabel("Email 0 of 0");
-        lblConvertingEmail.setBounds(12, 8, 400, 14);
+        lblConvertingEmail.setBounds(10, 8, 400, 14);
         panelProgress.add(lblConvertingEmail);
 
         JButton btnRemoveSelectedFrom = new JButton("Remove selected");
@@ -528,7 +528,7 @@ public class MainWindow {
                 }
             }
         });
-        btnRemoveSelectedFrom.setBounds(527, 117, 140, 34);
+        btnRemoveSelectedFrom.setBounds(524, 120, 150, 34);
         contentPanel.add(btnRemoveSelectedFrom);
 
         JScrollPane scrollPaneLog = new JScrollPane();
@@ -557,7 +557,7 @@ public class MainWindow {
         frmEmailToPdf.pack();
         Rectangle maxBounds = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
         Dimension packedSize = frmEmailToPdf.getSize();
-        int scrollBarWidth = contentScrollPane.getVerticalScrollBar().getPreferredSize().width;
+        int scrollBarWidth = packedSize.height > maxBounds.height ? contentScrollPane.getVerticalScrollBar().getPreferredSize().width : 0;
         frmEmailToPdf.setSize(Math.min(packedSize.width + scrollBarWidth, maxBounds.width), Math.min(packedSize.height, maxBounds.height));
         frmEmailToPdf.setLocationRelativeTo(null);
     }
